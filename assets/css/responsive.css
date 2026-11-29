@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .hero-metrics { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .exam-workspace { grid-template-columns: 1fr; }
+  .navigator-sidebar { position: static; }
+  .question-grid { grid-template-columns: repeat(10, 1fr); }
+}
+@media (max-width: 860px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); }
+  .main-wrapper { margin-left: 0; }
+  .mobile-menu-btn { display: inline-flex; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .hero-banner { padding: 2.25rem 1.5rem; }
+  .hero-title { font-size: 1.85rem; }
+}
+@media (max-width: 600px) {
+  .content-area { padding: 1.15rem; }
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .exam-header { flex-wrap: wrap; padding: 0.65rem 1rem; }
+  .exam-header-controls { width: 100%; justify-content: space-between; }
+  .question-panel { padding: 1.25rem; }
+  .question-grid { grid-template-columns: repeat(6, 1fr); }
+}
