@@ -1,4 +1,4 @@
-// app.js - Shared Page Controllers for Landing, Exam Library, Resources & Profile
+// app.js - Shared Page Controllers for Landing, Exam Library, Resources & Settings
 
 import { initLayout } from './navigation.js';
 import { EXAM_CATALOG, DOMAINS, escapeHtml, showToast } from './utilities.js';
@@ -6,8 +6,6 @@ import {
   getBestScoreForExam,
   getLatestResultForExam,
   getActiveExamProgress,
-  getUserProfile,
-  saveUserProfile,
   getPreferences,
   savePreferences,
   resetAllLocalProgress,
@@ -28,9 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
   } else if (page === 'resources') {
     initLayout('Learning Resources & Study Guide');
     initResourcesPage();
-  } else if (page === 'profile') {
-    initLayout('Candidate Profile, Preferences & Data Backup');
-    initProfilePage();
+  } else if (page === 'settings') {
+    initLayout('Practice & Data Settings');
+    initSettingsPage();
   }
 });
 
@@ -188,35 +186,22 @@ function initResourcesPage() {
   `).join('');
 }
 
-function initProfilePage() {
-  const profile = getUserProfile();
+function initSettingsPage() {
   const prefs = getPreferences();
 
-  const nameInput = document.getElementById('prof-display-name');
-  const roleInput = document.getElementById('prof-role');
-  const dateInput = document.getElementById('prof-target-date');
   const randQ = document.getElementById('pref-rand-q');
   const randO = document.getElementById('pref-rand-o');
 
-  nameInput.value = profile.displayName || '';
-  roleInput.value = profile.role || '';
-  dateInput.value = profile.targetDate || '';
   randQ.checked = !!prefs.randomizeQuestions;
   randO.checked = !!prefs.randomizeOptions;
 
-  document.getElementById('profile-form').addEventListener('submit', (e) => {
+  document.getElementById('preferences-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    saveUserProfile({
-      displayName: nameInput.value.trim() || 'Architect Candidate',
-      role: roleInput.value.trim(),
-      targetDate: dateInput.value
-    });
     savePreferences({
       randomizeQuestions: randQ.checked,
       randomizeOptions: randO.checked
     });
-    showToast('Profile and examination preferences saved to LocalStorage.', 'success');
-    initLayout('Candidate Profile, Preferences & Data Backup');
+    showToast('Exam preferences saved.', 'success');
   });
 
   document.getElementById('btn-export-json').addEventListener('click', () => {

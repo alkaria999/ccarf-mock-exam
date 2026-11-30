@@ -1,7 +1,7 @@
 // review.js - Searchable 600-Question Bank Explorer, Incorrect & Bookmarked Question Review
 
 import { initLayout } from './navigation.js';
-import { EXAM_CATALOG, DOMAINS, escapeHtml, showToast } from './utilities.js';
+import { EXAM_CATALOG, DOMAINS, escapeHtml, getQueryParam, showToast } from './utilities.js';
 import { getExamHistory, getBookmarks, toggleBookmark } from './storage.js';
 
 let allQuestions = [];
@@ -37,6 +37,8 @@ function populateFilters() {
     opt.textContent = d.name;
     domainSel.appendChild(opt);
   });
+  const initialDomain = getQueryParam('domain');
+  if (DOMAINS.some(domain => domain.name === initialDomain)) domainSel.value = initialDomain;
 
   const examSel = document.getElementById('filter-exam');
   EXAM_CATALOG.forEach(e => {

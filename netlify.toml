@@ -2,6 +2,16 @@
   publish = "."
   command = ""
 
+[[redirects]]
+  from = "/profile"
+  to = "/tutorials.html"
+  status = 301
+
+[[redirects]]
+  from = "/profile.html"
+  to = "/tutorials.html"
+  status = 301
+
 [[headers]]
   for = "/data/*.json"
   [headers.values]
