@@ -38,25 +38,110 @@
 }
 .tutorial-index a span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .tutorial-index a:hover { color: var(--info-text); text-decoration: underline; }
-.tutorial-lessons { display: grid; gap: 1rem; }
+.tutorial-lessons { display: grid; gap: 1.35rem; container-type: inline-size; }
 .tutorial-lesson { scroll-margin-top: calc(var(--header-height) + 1rem); }
 .tutorial-lesson:target { border-color: var(--info-text); }
-.tutorial-lesson h3 { font-size: 1.2rem; line-height: 1.3; margin: 0.3rem 0 0.9rem; }
-.tutorial-lesson dl { font-size: 0.9rem; }
-.tutorial-lesson dl > div {
+.tutorial-lesson h3 { font-size: 1.4rem; line-height: 1.25; margin: 0.35rem 0 1rem; }
+.tutorial-lesson h4 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+.tutorial-workflow {
+  background: var(--info-bg);
+  padding: 0.9rem;
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-md);
+}
+.tutorial-workflow ol {
   display: grid;
-  grid-template-columns: minmax(8rem, 0.35fr) 1fr;
-  gap: 0.65rem;
-  padding: 0.45rem 0;
+  gap: 0.85rem;
+  list-style: none;
+  margin-top: 0.65rem;
+}
+.tutorial-workflow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem;
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.tutorial-workflow li > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-size: 0.72rem;
+}
+.tutorial-workflow li + li::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 1rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 2px solid var(--info-text);
+  border-bottom: 2px solid var(--info-text);
+  transform: rotate(45deg);
+}
+.tutorial-lesson-body {
+  display: grid;
+  gap: 1rem;
+  margin: 1.15rem 0 1rem;
+  font-size: 0.9rem;
+}
+.tutorial-lesson dl > div {
+  padding: 0.48rem 0;
   border-top: 1px solid var(--border-color);
 }
 .tutorial-lesson dt { font-weight: 700; }
-.tutorial-exercise {
-  background: var(--info-bg);
-  border-left: 3px solid var(--info-text);
-  padding: 0.6rem 0.8rem;
-  font-size: 0.87rem;
-  margin: 0.65rem 0 0.9rem;
+.tutorial-application {
+  align-self: start;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+}
+.tutorial-application p { color: var(--text-secondary); }
+.tutorial-check {
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+}
+.tutorial-check summary {
+  width: fit-content;
+  padding: 0.35rem 0;
+  color: var(--info-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tutorial-check summary:hover { text-decoration: underline; }
+
+@container (min-width: 31rem) {
+  .tutorial-workflow ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .tutorial-workflow li + li::before { top: calc(50% - 0.19rem); left: -0.8rem; transform: rotate(-45deg); }
+}
+
+@container (min-width: 42rem) {
+  .tutorial-lesson-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tutorial-lesson:target .tutorial-workflow li { animation: tutorial-step-in 260ms ease-out both; }
+  .tutorial-lesson:target .tutorial-workflow li:nth-child(2) { animation-delay: 80ms; }
+  .tutorial-lesson:target .tutorial-workflow li:nth-child(3) { animation-delay: 160ms; }
+  @keyframes tutorial-step-in {
+    from { opacity: 0.55; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 @media (max-width: 760px) {
@@ -64,5 +149,4 @@
   .tutorial-index { position: static; }
   .tutorial-index ol { display: flex; flex-wrap: wrap; gap: 0 0.85rem; }
   .tutorial-lesson { padding: 1.1rem; }
-  .tutorial-lesson dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
 }

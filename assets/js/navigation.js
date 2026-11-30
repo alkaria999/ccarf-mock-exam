@@ -40,12 +40,6 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
           `;
         }).join('')}
       </nav>
-      <div class="sidebar-footer">
-        <a href="settings.html" class="nav-link${currentPage === 'settings' ? ' active' : ''}"${currentPage === 'settings' ? ' aria-current="page"' : ''}>
-          <i class="fas fa-sliders-h" aria-hidden="true"></i>
-          <span>Practice Settings</span>
-        </a>
-      </div>
     `;
   }
 

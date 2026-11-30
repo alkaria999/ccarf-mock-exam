@@ -3,6 +3,16 @@
   command = ""
 
 [[redirects]]
+  from = "/settings"
+  to = "/tutorials.html"
+  status = 301
+
+[[redirects]]
+  from = "/settings.html"
+  to = "/tutorials.html"
+  status = 301
+
+[[redirects]]
   from = "/profile"
   to = "/tutorials.html"
   status = 301
@@ -11,6 +21,11 @@
   from = "/profile.html"
   to = "/tutorials.html"
   status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js; object-src 'none'; base-uri 'self'"
 
 [[headers]]
   for = "/data/*.json"
