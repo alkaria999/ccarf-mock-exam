@@ -1,6 +1,6 @@
 // navigation.js - Shared Sidebar, Topbar, Theme Switcher & Footer injection
 
-import { getTheme, setTheme, getUserProfile } from './storage.js';
+import { getTheme, setTheme } from './storage.js';
 import { escapeHtml } from './utilities.js';
 
 const NAV_ITEMS = [
@@ -9,21 +9,14 @@ const NAV_ITEMS = [
   { href: 'exams.html', icon: 'fa-layer-group', label: 'Mock Exam Library' },
   { href: 'review.html', icon: 'fa-search', label: 'Question Bank & Review' },
   { href: 'resources.html', icon: 'fa-book-open', label: 'Learning Resources' },
-  { href: 'profile.html', icon: 'fa-sliders-h', label: 'Profile & Settings' }
+  { href: 'tutorials.html', icon: 'fa-graduation-cap', label: 'Tutorials' }
 ];
 
 export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
   const currentTheme = getTheme();
   setTheme(currentTheme);
 
-  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-  const profile = getUserProfile();
-  const initials = (profile.displayName || 'AC')
-    .split(' ')
-    .map(p => p[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase();
+  const currentPage = (window.location.pathname.split('/').filter(Boolean).pop() || 'index').replace(/\.html$/, '');
 
   const sidebarContainer = document.getElementById('app-sidebar');
   if (sidebarContainer) {
@@ -37,22 +30,20 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
       </div>
       <nav class="sidebar-nav" aria-label="Primary Navigation">
         <div class="nav-section-label">Preparation Suite</div>
-        ${NAV_ITEMS.map(item => `
-          <a href="${item.href}" class="nav-link ${currentFile === item.href ? 'active' : ''}">
-            <i class="fas ${item.icon}"></i>
-            <span>${item.label}</span>
-          </a>
-        `).join('')}
+        ${NAV_ITEMS.map(item => {
+          const active = `${currentPage}.html` === item.href;
+          return `
+            <a href="${item.href}" class="nav-link${active ? ' active' : ''}"${active ? ' aria-current="page"' : ''}>
+              <i class="fas ${item.icon}" aria-hidden="true"></i>
+              <span>${item.label}</span>
+            </a>
+          `;
+        }).join('')}
       </nav>
       <div class="sidebar-footer">
-        <a href="profile.html" class="user-pill" title="Manage Profile & Data">
-          <div class="user-avatar">${escapeHtml(initials)}</div>
-          <div style="overflow:hidden;">
-            <div style="font-size:0.84rem;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ${escapeHtml(profile.displayName)}
-            </div>
-            <div style="font-size:0.72rem;color:var(--text-muted);">Local Candidate Profile</div>
-          </div>
+        <a href="settings.html" class="nav-link${currentPage === 'settings' ? ' active' : ''}"${currentPage === 'settings' ? ' aria-current="page"' : ''}>
+          <i class="fas fa-sliders-h" aria-hidden="true"></i>
+          <span>Practice Settings</span>
         </a>
       </div>
     `;
@@ -95,7 +86,7 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
           <a href="exams.html">10 Mock Exams</a>
           <a href="review.html">600-Question Bank</a>
           <a href="resources.html">Official Docs</a>
-          <a href="profile.html">Backup &amp; Settings</a>
+          <a href="tutorials.html">Tutorials</a>
         </div>
       </div>
     `;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile & Data Management | Claude CCAR-F Mock Exam Academy</title>
+  <title>Practice &amp; Data Settings | Claude CCAR-F Mock Exam Academy</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
-<body data-page="profile">
+<body data-page="settings">
   <div class="app-shell">
     <aside class="sidebar" id="app-sidebar"></aside>
     <div class="main-wrapper">
@@ -20,26 +20,14 @@
         <div class="disclaimer-box">
           <i class="fas fa-shield-alt"></i>
           <div>
-            <strong>LocalStorage &amp; Static Security Notice:</strong> User profiles, preferences, and exam scores are stored exclusively in your browser's LocalStorage, which is device-specific and user-editable. Do not enter passwords, API keys, or confidential credentials. Because this is a pure static frontend, answer keys reside in client JSON files for self-assessment rather than proctored high-stakes enforcement.
+            <strong>Browser storage:</strong> Practice preferences and progress are stored on this device. Export a backup to keep a copy elsewhere.
           </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:1.5rem;">
           <div class="card">
-            <h2 style="font-size:1.2rem;margin-bottom:1rem;">Candidate Profile &amp; Exam Preferences</h2>
-            <form id="profile-form" style="display:flex;flex-direction:column;gap:1rem;">
-              <div>
-                <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.35rem;">Display Name (Guest / Local)</label>
-                <input type="text" id="prof-display-name" class="input" maxlength="60" placeholder="Architect Candidate">
-              </div>
-              <div>
-                <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.35rem;">Target Role / Title</label>
-                <input type="text" id="prof-role" class="input" maxlength="80" placeholder="AI Solutions Architect">
-              </div>
-              <div>
-                <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.35rem;">Target Certification Date</label>
-                <input type="date" id="prof-target-date" class="input">
-              </div>
+            <h2 style="font-size:1.2rem;margin-bottom:1rem;">Exam Preferences</h2>
+            <form id="preferences-form" style="display:flex;flex-direction:column;gap:1rem;">
               <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;cursor:pointer;">
                 <input type="checkbox" id="pref-rand-q"> Randomize question order when starting new exams
               </label>
