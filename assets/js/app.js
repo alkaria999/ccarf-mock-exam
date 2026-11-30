@@ -1,16 +1,11 @@
-// app.js - Shared Page Controllers for Landing, Exam Library, Resources & Settings
+// app.js - Shared Page Controllers for Landing, Exam Library & Resources
 
 import { initLayout } from './navigation.js';
-import { EXAM_CATALOG, DOMAINS, escapeHtml, showToast } from './utilities.js';
+import { EXAM_CATALOG, DOMAINS, escapeHtml } from './utilities.js';
 import {
   getBestScoreForExam,
   getLatestResultForExam,
   getActiveExamProgress,
-  getPreferences,
-  savePreferences,
-  resetAllLocalProgress,
-  exportProgressJSON,
-  importProgressJSON,
   getExamHistory
 } from './storage.js';
 
@@ -26,9 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
   } else if (page === 'resources') {
     initLayout('Learning Resources & Study Guide');
     initResourcesPage();
-  } else if (page === 'settings') {
-    initLayout('Practice & Data Settings');
-    initSettingsPage();
   }
 });
 
@@ -184,110 +176,4 @@ function initResourcesPage() {
       <div class="progress-track"><div class="progress-fill" style="width:${item.pct}%;"></div></div>
     </div>
   `).join('');
-}
-
-function initSettingsPage() {
-  const prefs = getPreferences();
-
-  const randQ = document.getElementById('pref-rand-q');
-  const randO = document.getElementById('pref-rand-o');
-
-  randQ.checked = !!prefs.randomizeQuestions;
-  randO.checked = !!prefs.randomizeOptions;
-
-  document.getElementById('preferences-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    savePreferences({
-      randomizeQuestions: randQ.checked,
-      randomizeOptions: randO.checked
-    });
-    showToast('Exam preferences saved.', 'success');
-  });
-
-  document.getElementById('btn-export-json').addEventListener('click', () => {
-    const jsonStr = exportProgressJSON();
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `ccarf-academy-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Exported examination history and progress as JSON.', 'success');
-  });
-
-  const importInput = document.getElementById('import-json-file');
-  document.getElementById('btn-import-json').addEventListener('click', () => {
-    const file = importInput.files[0];
-    if (!file) {
-      showToast('Please select a valid JSON backup file first.', 'warning');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        importProgressJSON(reader.result);
-        showToast('Progress and history imported successfully! Reloading...', 'success');
-        setTimeout(() => window.location.reload(), 1000);
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  document.getElementById('btn-open-reset-modal').addEventListener('click', () => {
-    document.getElementById('reset-confirm-modal').classList.add('open');
-  });
-  document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-    document.getElementById('reset-confirm-modal').classList.remove('open');
-  });
-  document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-    resetAllLocalProgress();
-    document.getElementById('reset-confirm-modal').classList.remove('open');
-    showToast('All local progress has been reset.', 'info');
-    setTimeout(() => window.location.reload(), 800);
-  });
-
-  document.getElementById('btn-run-diagnostics').addEventListener('click', runBrowserDiagnostics);
-}
-
-async function runBrowserDiagnostics() {
-  const outEl = document.getElementById('diagnostics-output');
-  outEl.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Validating all 10 exam JSON files (600 questions)...`;
-  try {
-    const allIds = new Set();
-    let totalQ = 0;
-    const reportLines = [];
-
-    for (const exam of EXAM_CATALOG) {
-      const res = await fetch(exam.file);
-      if (!res.ok) throw new Error(`HTTP ${res.status} loading ${exam.file}`);
-      const questions = await res.json();
-      if (questions.length !== 60) {
-        throw new Error(`${exam.file} has ${questions.length} questions instead of 60.`);
-      }
-      questions.forEach(q => {
-        if (allIds.has(q.id)) throw new Error(`Duplicate ID detected: ${q.id}`);
-        allIds.add(q.id);
-        if (!Array.isArray(q.options) || q.options.length !== 4) {
-          throw new Error(`Question ${q.id} does not have 4 options.`);
-        }
-        if (!Array.isArray(q.correctAnswers) || q.correctAnswers.length === 0) {
-          throw new Error(`Question ${q.id} has missing correctAnswers.`);
-        }
-      });
-      totalQ += questions.length;
-      reportLines.push(`✔ ${exam.code} (${exam.file}): 60 questions verified`);
-    }
-
-    outEl.innerHTML = `
-      <div style="color:var(--success-text);font-weight:700;margin-bottom:0.5rem;">
-        <i class="fas fa-check-circle"></i> Validation Passed: ${totalQ} unique questions verified across 10 exams!
-      </div>
-      <pre class="mono" style="font-size:0.78rem;background:var(--bg-tertiary);padding:0.75rem;border-radius:var(--radius-sm);overflow-x:auto;">${reportLines.join('\n')}</pre>
-    `;
-  } catch (err) {
-    outEl.innerHTML = `<div style="color:var(--danger-text);font-weight:700;"><i class="fas fa-times-circle"></i> Validation Error: ${escapeHtml(err.message)}</div>`;
-  }
 }

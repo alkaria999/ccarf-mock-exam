@@ -138,7 +138,6 @@ a:hover { color: var(--cyan-500); }
 }
 [data-theme="dark"] .nav-link.active { color: #818cf8; }
 
-.sidebar-footer { padding: 1rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.65rem; }
 .user-pill { display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.65rem; background: var(--bg-tertiary); border-radius: var(--radius-md); }
 .user-avatar {
   width: 32px; height: 32px; border-radius: 50%;
