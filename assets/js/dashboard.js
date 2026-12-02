@@ -48,7 +48,7 @@ function renderDashboard() {
   const totalCorrect = history.reduce((acc, h) => acc + Number(h.correctCount || 0), 0);
   const totalIncorrect = history.reduce((acc, h) => acc + Number(h.incorrectCount || 0), 0);
 
-  document.getElementById('kpi-completed').textContent = `${uniqueCompletedExams.size} / 10`;
+  document.getElementById('kpi-completed').textContent = `${uniqueCompletedExams.size} / ${EXAM_CATALOG.length}`;
   document.getElementById('kpi-completed-sub').textContent = `${totalAttempts} total attempt(s)`;
   document.getElementById('kpi-avg-score').textContent = `${avgScore}%`;
   document.getElementById('kpi-high-score').textContent = `${highestScore}%`;
@@ -77,14 +77,14 @@ function renderDashboard() {
         <div>
           <span class="badge badge-neutral">No Active Session</span>
           <h3 style="margin-top:0.4rem;">Ready for Your Next Architecture Simulation</h3>
-          <p style="font-size:0.86rem;color:var(--text-secondary);">Select any of the 10 full-length 60-question mock exams to begin.</p>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">Choose a timed mock exam to start tracking your progress.</p>
         </div>
         <a href="exams.html" class="btn btn-primary"><i class="fas fa-layer-group"></i> Explore Mock Exams</a>
       </div>
     `;
   }
 
-  const nextUncompleted = EXAM_CATALOG.find(e => !uniqueCompletedExams.has(e.id)) || EXAM_CATALOG[9];
+  const nextUncompleted = EXAM_CATALOG.find(e => !uniqueCompletedExams.has(e.id)) || EXAM_CATALOG.at(-1);
   document.getElementById('recommended-exam-card').innerHTML = `
     <span class="badge badge-indigo">Recommended Next Step</span>
     <h3 style="margin-top:0.5rem;">${nextUncompleted.code} &ndash; ${escapeHtml(nextUncompleted.title)}</h3>

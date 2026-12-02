@@ -13,10 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page;
 
   if (page === 'landing') {
-    initLayout('Claude CCAR-F Mock Exam Academy');
+    initLayout('Overview');
     initLandingPage();
   } else if (page === 'exams') {
-    initLayout('Mock Examination Library (10 Full Sets)');
+    initLayout('Mock Exam Library');
     initExamsLibrary();
   } else if (page === 'resources') {
     initLayout('Learning Resources & Study Guide');
@@ -34,7 +34,7 @@ function initLandingPage() {
           <span class="badge badge-cyan">${d.weight} Questions (${d.pct})</span>
         </div>
         <h3 style="font-size:1.05rem;margin-bottom:0.4rem;"><i class="fas ${d.icon}" style="color:var(--indigo-500);margin-right:0.4rem;"></i>${escapeHtml(d.name)}</h3>
-        <p style="font-size:0.86rem;color:var(--text-secondary);">Evaluated across all 10 mock exams with realistic enterprise production scenarios.</p>
+        <a href="tutorials.html#domain-${i + 1}">Read the source chapter <span aria-hidden="true">→</span></a>
       </div>
     `).join('');
   }
@@ -56,7 +56,7 @@ function initLandingPage() {
 
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {
-      btn.parentElement.classList.toggle('open');
+      btn.setAttribute('aria-expanded', btn.parentElement.classList.toggle('open'));
     });
   });
 }
@@ -99,14 +99,14 @@ function initExamsLibrary() {
       if (best !== null) statusBadge = `<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completed</span>`;
       else if (inProg) statusBadge = `<span class="badge badge-warning"><i class="fas fa-clock"></i> In Progress</span>`;
 
-      const diffBadge = exam.difficulty === 'Hard' ? 'badge-danger' : (exam.difficulty === 'Medium' ? 'badge-warning' : 'badge-success');
+      const diffBadge = exam.difficulty === 'Hard' ? 'badge-danger' : (exam.difficulty === 'Medium' ? 'badge-warning' : (exam.difficulty === 'Easy' ? 'badge-success' : 'badge-neutral'));
 
       return `
-        <div class="exam-card">
+        <article class="exam-card${exam.source ? ' exam-card-feature' : ''}">
           <div>
             <div class="exam-card-top">
               <span class="exam-num-badge">${exam.code}</span>
-              <div style="display:flex;gap:0.4rem;">
+              <div class="exam-card-badges">
                 <span class="badge ${diffBadge}">${exam.difficulty}</span>
                 ${statusBadge}
               </div>
@@ -128,9 +128,10 @@ function initExamsLibrary() {
                 <i class="fas fa-play"></i> ${inProg ? 'Resume Exam' : (best !== null ? 'Retake Exam' : 'Start Exam')}
               </a>
               ${latest ? `<a href="results.html?attempt=${encodeURIComponent(latest.attemptId)}" class="btn btn-secondary btn-sm"><i class="fas fa-chart-bar"></i> Review Results</a>` : ''}
+              ${exam.source ? `<a href="${exam.source}" class="btn btn-secondary btn-sm">Original PDF (includes answers)</a>` : ''}
             </div>
           </div>
-        </div>
+        </article>
       `;
     }).join('');
   }

@@ -79,12 +79,12 @@ async function initExamEngine() {
       showToast('Restored active exam session and timer.', 'info');
     } else {
       let qList = [...rawQuestions];
-      if (prefs.randomizeQuestions) {
+      if (!examMeta.source && prefs.randomizeQuestions) {
         qList = shuffleArray(qList);
       }
       orderedQuestions = qList.map(q => ({
         ...q,
-        options: prefs.randomizeOptions ? shuffleArray(q.options) : [...q.options]
+        options: !examMeta.source && prefs.randomizeOptions ? shuffleArray(q.options) : [...q.options]
       }));
       currentIndex = 0;
       userAnswers = {};
@@ -157,10 +157,13 @@ function renderCurrentQuestion() {
   document.getElementById('q-domain-badge').textContent = q.domain;
 
   const diffBadge = document.getElementById('q-difficulty-badge');
+  diffBadge.hidden = Boolean(q.sourceNumber);
   diffBadge.textContent = q.difficulty;
   diffBadge.className = `badge ${q.difficulty === 'Hard' ? 'badge-danger' : q.difficulty === 'Medium' ? 'badge-warning' : 'badge-success'}`;
 
+  document.querySelector('.scenario-label').textContent = q.scenarioTitle || 'Scenario';
   document.getElementById('q-scenario-text').textContent = q.scenario;
+  if (q.sourceNumber) document.getElementById('q-number-label').textContent += ` · PDF ${q.sourceNumber}`;
   document.getElementById('q-stem-text').textContent = q.question;
 
   const reqCount = getRequiredSelectionsCount(q);

@@ -67,9 +67,11 @@ export function evaluateExam({ examMeta, questions, userAnswers, timeTakenSecond
     return {
       ...evalItem,
       scenario: q.scenario,
+      scenarioTitle: q.scenarioTitle,
       question: q.question,
       options: q.options,
       explanation: q.explanation,
+      distractorExplanation: q.distractorExplanation,
       optionExplanations: q.optionExplanations,
       takeaway: q.takeaway
     };

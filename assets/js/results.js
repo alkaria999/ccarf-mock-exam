@@ -199,7 +199,7 @@ function renderQuestionReviewList() {
         </div>
 
         <div class="scenario-box" style="margin-bottom:1rem;">
-          <span class="scenario-label">Enterprise Scenario</span>
+          <span class="scenario-label">${escapeHtml(q.scenarioTitle || 'Scenario')}</span>
           ${escapeHtml(q.scenario)}
         </div>
 
@@ -238,9 +238,9 @@ function renderQuestionReviewList() {
           <p style="color:var(--text-secondary);margin-top:0.25rem;">${escapeHtml(q.explanation)}</p>
         </div>
 
-        <div style="background:var(--info-bg);border-left:3px solid var(--cyan-600);padding:0.7rem 0.95rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:0.87rem;">
-          <strong><i class="fas fa-lightbulb"></i> Architectural Takeaway:</strong> ${escapeHtml(q.takeaway)}
-        </div>
+        ${q.distractorExplanation || q.takeaway ? `<div class="review-rationale">
+          <strong>${q.distractorExplanation ? 'Why not the others:' : 'Takeaway:'}</strong> ${escapeHtml(q.distractorExplanation || q.takeaway)}
+        </div>` : ''}
       </article>
     `;
   }).join('');
