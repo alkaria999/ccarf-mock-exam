@@ -9,8 +9,8 @@
   .question-grid { grid-template-columns: repeat(10, 1fr); }
 }
 @media (max-width: 860px) {
-  .sidebar { transform: translateX(-100%); }
-  .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); }
+  .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .sidebar.open { transform: translateX(0); visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); }
   .main-wrapper { margin-left: 0; }
   .mobile-menu-btn { display: inline-flex; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
@@ -19,9 +19,13 @@
 }
 @media (max-width: 600px) {
   .content-area { padding: 1.15rem; }
+  .topbar, .topbar-left, .topbar-actions { gap: .5rem; }
+  .topbar-actions .btn span { display: none; }
+  .topbar-actions .btn { min-width: 44px; min-height: 44px; }
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
   .exam-header { flex-wrap: wrap; padding: 0.65rem 1rem; }
-  .exam-header-controls { width: 100%; justify-content: space-between; }
+  .exam-header-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   .question-panel { padding: 1.25rem; }
+  .option-text, .question-stem, .scenario-box { overflow-wrap: anywhere; }
   .question-grid { grid-template-columns: repeat(6, 1fr); }
 }

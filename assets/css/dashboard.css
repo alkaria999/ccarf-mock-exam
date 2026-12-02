@@ -14,6 +14,11 @@
 .exam-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem; transition: var(--transition); box-shadow: var(--shadow-sm); }
 .exam-card:hover { border-color: var(--indigo-500); transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .exam-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.exam-card-top, .exam-card-badges { flex-wrap: wrap; }
+.exam-card-badges { display: flex; gap: .4rem; }
+.exam-card-feature { grid-column: 1 / -1; border-top: 3px solid var(--info-text); }
+.exam-card-feature .exam-card-title { font: 700 clamp(1.3rem, 3vw, 1.85rem)/1.2 Georgia, serif; }
+.review-rationale { margin-top: .75rem; padding: .7rem .95rem; border-inline-start: 3px solid var(--info-text); background: var(--info-bg); font-size: .88rem; }
 .exam-num-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--indigo-600); background: var(--indigo-100); padding: 0.25rem 0.6rem; border-radius: var(--radius-sm); }
 [data-theme="dark"] .exam-num-badge { color: #a5b4fc; }
 .exam-card-title { font-size: 1.12rem; font-weight: 700; color: var(--text-primary); margin-top: 0.5rem; }

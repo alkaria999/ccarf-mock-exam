@@ -1,15 +1,15 @@
 // navigation.js - Shared Sidebar, Topbar, Theme Switcher & Footer injection
 
 import { getTheme, setTheme } from './storage.js';
-import { escapeHtml } from './utilities.js';
+import { EXAM_CATALOG, QUESTION_COUNT, escapeHtml } from './utilities.js';
 
 const NAV_ITEMS = [
   { href: 'index.html', icon: 'fa-home', label: 'Home & Overview' },
-  { href: 'dashboard.html', icon: 'fa-chart-line', label: 'Analytics Dashboard' },
+  { href: 'dashboard.html', icon: 'fa-chart-line', label: 'Progress Dashboard' },
+  { href: 'tutorials.html', icon: 'fa-graduation-cap', label: 'Learning Guide' },
   { href: 'exams.html', icon: 'fa-layer-group', label: 'Mock Exam Library' },
   { href: 'review.html', icon: 'fa-search', label: 'Question Bank & Review' },
-  { href: 'resources.html', icon: 'fa-book-open', label: 'Learning Resources' },
-  { href: 'tutorials.html', icon: 'fa-graduation-cap', label: 'Tutorials' }
+  { href: 'resources.html', icon: 'fa-book-open', label: 'Resources' }
 ];
 
 export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
@@ -47,7 +47,7 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
   if (topbarContainer) {
     topbarContainer.innerHTML = `
       <div class="topbar-left">
-        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Menu">
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="app-sidebar">
           <i class="fas fa-bars"></i>
         </button>
         <div>
@@ -55,7 +55,7 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
         </div>
       </div>
       <div class="topbar-actions">
-        <a href="exams.html" class="btn btn-primary btn-sm">
+        <a href="exams.html" class="btn btn-primary btn-sm" aria-label="Practice exams">
           <i class="fas fa-play"></i> <span>Practice Exams</span>
         </a>
         <button class="btn btn-secondary btn-sm" id="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
@@ -77,10 +77,10 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
           </div>
         </div>
         <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
-          <a href="exams.html">10 Mock Exams</a>
-          <a href="review.html">600-Question Bank</a>
+          <a href="exams.html">${EXAM_CATALOG.length} Mock Exams</a>
+          <a href="review.html">${QUESTION_COUNT}-Question Bank</a>
           <a href="resources.html">Official Docs</a>
-          <a href="tutorials.html">Tutorials</a>
+          <a href="tutorials.html">Learning Guide</a>
         </div>
       </div>
     `;
@@ -88,13 +88,26 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
 
   const menuBtn = document.getElementById('mobile-menu-toggle');
   if (menuBtn && sidebarContainer) {
+    function setMenu(open) {
+      sidebarContainer.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+    }
+
     menuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      sidebarContainer.classList.toggle('open');
+      const open = !sidebarContainer.classList.contains('open');
+      setMenu(open);
+      if (open) sidebarContainer.querySelector('.nav-link')?.focus();
     });
     document.addEventListener('click', (e) => {
       if (sidebarContainer.classList.contains('open') && !sidebarContainer.contains(e.target) && e.target !== menuBtn) {
-        sidebarContainer.classList.remove('open');
+        setMenu(false);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sidebarContainer.classList.contains('open')) {
+        setMenu(false);
+        menuBtn.focus();
       }
     });
   }

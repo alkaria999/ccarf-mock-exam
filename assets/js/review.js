@@ -10,7 +10,7 @@ let currentPage = 1;
 const PAGE_SIZE = 20;
 
 async function initReviewExplorer() {
-  initLayout('600-Question Practice Bank & Review');
+  initLayout('Question Bank & Review');
 
   const statusEl = document.getElementById('bank-loading-status');
   try {
@@ -18,7 +18,7 @@ async function initReviewExplorer() {
     const results = await Promise.all(promises);
     allQuestions = results.flat();
     if (statusEl) {
-      statusEl.textContent = `Loaded ${allQuestions.length} verified scenario questions across 10 mock exams.`;
+      statusEl.textContent = `${allQuestions.length} practice questions across ${EXAM_CATALOG.length} mock exams.`;
     }
     populateFilters();
     applyFilters();
@@ -129,7 +129,7 @@ function renderQuestionList() {
         </div>
 
         <div class="scenario-box" style="margin-bottom:0.85rem;">
-          <span class="scenario-label">Scenario</span>
+          <span class="scenario-label">${escapeHtml(q.scenarioTitle || 'Scenario')}</span>
           ${escapeHtml(q.scenario)}
         </div>
 
@@ -146,16 +146,16 @@ function renderQuestionList() {
                 <div class="option-review-item ${isCorr ? 'is-correct' : ''}">
                   <strong>${opt.id}.</strong> ${escapeHtml(opt.text)}
                   ${isCorr ? '<span class="badge badge-success" style="margin-left:0.5rem;">Correct</span>' : ''}
-                  <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.25rem;">${escapeHtml(q.optionExplanations[opt.id] || '')}</div>
+                  ${q.optionExplanations?.[opt.id] ? `<div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.25rem;">${escapeHtml(q.optionExplanations[opt.id])}</div>` : ''}
                 </div>
               `;
             }).join('')}
             <div style="margin-top:0.75rem;font-size:0.88rem;color:var(--text-secondary);">
               <strong>Explanation:</strong> ${escapeHtml(q.explanation)}
             </div>
-            <div style="margin-top:0.5rem;font-size:0.86rem;color:var(--cyan-600);">
-              <strong>Takeaway:</strong> ${escapeHtml(q.takeaway)}
-            </div>
+            ${q.distractorExplanation || q.takeaway ? `<div class="review-rationale">
+              <strong>${q.distractorExplanation ? 'Why not the others:' : 'Takeaway:'}</strong> ${escapeHtml(q.distractorExplanation || q.takeaway)}
+            </div>` : ''}
           </div>
         </details>
       </div>

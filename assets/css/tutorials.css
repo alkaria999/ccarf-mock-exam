@@ -1,5 +1,17 @@
 .tutorial-page { max-width: 1180px; }
 
+.tutorial-source { min-width: 0; margin-bottom: 1.75rem; border-top: 3px solid var(--info-text); }
+.tutorial-source h3 { font: 700 clamp(1.35rem, 3vw, 2rem)/1.2 Georgia, serif; margin: .4rem 0; }
+.tutorial-source > p:not(.tutorial-kicker) { color: var(--text-secondary); }
+.tutorial-source-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: .9rem 0 1.2rem; }
+.tutorial-chapter { border-top: 1px solid var(--border-color); scroll-margin-top: calc(var(--header-height) + 1rem); }
+.tutorial-chapter summary { cursor: pointer; padding: .82rem .25rem; font-weight: 700; overflow-wrap: anywhere; }
+.tutorial-chapter summary:hover, .tutorial-chapter[open] summary { color: var(--info-text); }
+.tutorial-chapter summary small { display: inline-block; margin-left: .5rem; font-weight: 500; color: var(--text-muted); }
+.tutorial-source-page { min-width: 0; padding: 1rem; margin: 0 0 .8rem; border-radius: var(--radius-md); background: var(--bg-tertiary); }
+.tutorial-source-page > :not(.tutorial-kicker) { margin-top: .65rem; overflow-wrap: anywhere; max-width: 74ch; }
+.tutorial-source-page pre { overflow-x: auto; font-size: .8rem; }
+
 .tutorial-intro {
   border-top: 3px solid var(--info-text);
   border-bottom: 1px solid var(--border-color);

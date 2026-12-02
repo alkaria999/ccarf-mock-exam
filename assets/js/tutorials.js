@@ -74,7 +74,7 @@ const TUTORIALS = {
   }
 };
 
-initLayout('Topic Tutorials');
+initLayout('Learning Guide');
 
 const lessons = DOMAINS.map((domain, index) => ({
   ...domain,
@@ -131,3 +131,33 @@ lessonContainer.innerHTML = lessons.map(lesson => `
 
 const linkedLesson = lessons.find(lesson => `#${lesson.id}` === window.location.hash);
 if (linkedLesson) document.getElementById(linkedLesson.id).scrollIntoView();
+
+async function loadSourceChapters() {
+  const container = document.getElementById('tutorial-source-chapters');
+  try {
+    const response = await fetch('data/study-tutorial.json');
+    if (!response.ok) throw new Error('Tutorial unavailable');
+    const chapters = await response.json();
+    container.innerHTML = chapters.map((chapter, index) => `
+      <details id="${escapeHtml(chapter.id)}" class="tutorial-chapter">
+        <summary><span>${index ? `${String(index).padStart(2, '0')} · ` : ''}${escapeHtml(chapter.title)}</span>
+          <small>${chapter.start === chapter.end ? `Page ${chapter.start}` : `Pages ${chapter.start}–${chapter.end}`}</small></summary>
+        ${chapter.pages.map(page => `
+          <section class="tutorial-source-page" aria-label="PDF page ${page.number}">
+            <p class="tutorial-kicker">Page ${page.number}</p>
+            ${page.blocks.map(([type, text]) => type === 'table'
+              ? `<pre tabindex="0" aria-label="Extracted table">${escapeHtml(text)}</pre>`
+              : type === 'heading' ? `<h4>${escapeHtml(text)}</h4>` : `<p>${escapeHtml(text)}</p>`).join('')}
+          </section>`).join('')}
+      </details>`).join('');
+    const chapter = document.getElementById(window.location.hash.slice(1));
+    if (chapter?.matches('.tutorial-chapter')) {
+      chapter.open = true;
+      chapter.scrollIntoView();
+    }
+  } catch {
+    container.textContent = 'The chapter text could not load. You can still read the original PDF above.';
+  }
+}
+
+loadSourceChapters();

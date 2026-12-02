@@ -1,6 +1,20 @@
 // utilities.js - Exam metadata, formatting helpers, UI notifications & validation
 
+export const PDF_PRACTICE_EXAM = {
+  id: 11,
+  code: 'PDF Set',
+  title: 'Claude Certified Architect – Foundations Practice Question Set',
+  category: 'Comprehensive Mock',
+  difficulty: 'Unrated',
+  questionsCount: 60,
+  durationMinutes: 120,
+  file: 'data/exam-11.json',
+  source: 'assets/documents/practice-question-set.pdf',
+  description: 'Matthew Purcell’s independent practice set: six scenarios, ten questions each, and the original answer rationales. Presented in PDF order.'
+};
+
 export const EXAM_CATALOG = [
+  PDF_PRACTICE_EXAM,
   {
     id: 1,
     code: 'Exam 01',
@@ -112,6 +126,8 @@ export const EXAM_CATALOG = [
     description: 'Capstone full-length readiness simulation spanning all five CCAR-F domains with complex cross-cutting architectural scenarios.'
   }
 ];
+
+export const QUESTION_COUNT = EXAM_CATALOG.reduce((total, exam) => total + exam.questionsCount, 0);
 
 export const DOMAINS = [
   { name: 'Agentic Architecture & Orchestration', weight: 16, pct: '26.7%', icon: 'fa-network-wired' },
