@@ -1,39 +1,42 @@
 [build]
-  publish = "."
-  command = ""
+publish = "."
+command = "npm run build"
 
 [[redirects]]
-  from = "/settings"
-  to = "/tutorials.html"
-  status = 301
+from = "/settings"
+to = "/tutorials.html"
+status = 301
 
 [[redirects]]
-  from = "/settings.html"
-  to = "/tutorials.html"
-  status = 301
+from = "/settings.html"
+to = "/tutorials.html"
+status = 301
 
 [[redirects]]
-  from = "/profile"
-  to = "/tutorials.html"
-  status = 301
+from = "/profile"
+to = "/tutorials.html"
+status = 301
 
 [[redirects]]
-  from = "/profile.html"
-  to = "/tutorials.html"
-  status = 301
+from = "/profile.html"
+to = "/tutorials.html"
+status = 301
 
 [[headers]]
-  for = "/*"
-  [headers.values]
-    Content-Security-Policy = "script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js; object-src 'none'; base-uri 'self'"
+for = "/*"
+
+[headers.values]
+Content-Security-Policy = "script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js; object-src 'none'; base-uri 'self'"
 
 [[headers]]
-  for = "/data/*.json"
-  [headers.values]
-    Content-Type = "application/json; charset=utf-8"
-    Cache-Control = "public, max-age=3600"
+for = "/data/*.json"
+
+[headers.values]
+Content-Type = "application/json; charset=utf-8"
+Cache-Control = "public, max-age=3600"
 
 [[headers]]
-  for = "/assets/js/*.js"
-  [headers.values]
-    Content-Type = "application/javascript; charset=utf-8"
+for = "/assets/js/*.js"
+
+[headers.values]
+Content-Type = "application/javascript; charset=utf-8"
