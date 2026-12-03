@@ -1,0 +1,51 @@
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/dashboard.io"
+  status = 301
+
+
+[[redirects]]
+  from = "/tutorials"
+  to = "/tutorials.io"
+  status = 301
+  
+[[redirects]]
+  from = "/exams"
+  to = "/exams.io"
+  status = 301
+
+
+[[redirects]]
+  from = "/exam"
+  to = "/exam.io"
+  status = 301
+  
+[[redirects]]
+  from = "/review"
+  to = "/review.io"
+  status = 301
+
+[[redirects]]
+  from = "/resources"
+  to = "/resources.io"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js; object-src 'none'; base-uri 'self'"
+
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/js/*.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
