@@ -19,10 +19,11 @@
 
 ## Decisions, constraints & rationale
 
+- Site deploys as pure static files on Netlify (no package.json, no build step); removed the `npm run build` command from netlify.toml so Netlify publishes files as-is. Keep the build command empty if the stack stays static.
+- netlify.toml retains config-driven redirects (/settings, /profile → /tutorials.html) and security/cache headers (CSP allowing chart.js and html2pdf CDNs); these were validated and left untouched.
 - Reuse existing FAQ toggle logic in dashboard.css instead of redefining styles in styles.css to prevent conflicts.
 - Caught and fixed a regression where a hero edit clobbered the `.grid-2` rule; verify grid rules after broad style edits.
-- Tutorial page uses chapter wrapper markup + icons in section headings; a stray placeholder edit was introduced and removed — careful with multi-batch edits.
-- All changed scripts pass syntax checks after edits.
+- Careful with multi-batch edits — a stray placeholder edit was once introduced and removed. All changed scripts pass syntax checks after edits.
 
 ## Open questions & assumptions
 
