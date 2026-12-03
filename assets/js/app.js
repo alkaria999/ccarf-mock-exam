@@ -128,7 +128,7 @@ function initExamsLibrary() {
                 <i class="fas fa-play"></i> ${inProg ? 'Resume Exam' : (best !== null ? 'Retake Exam' : 'Start Exam')}
               </a>
               ${latest ? `<a href="results.html?attempt=${encodeURIComponent(latest.attemptId)}" class="btn btn-secondary btn-sm"><i class="fas fa-chart-bar"></i> Review Results</a>` : ''}
-              ${exam.source ? `<a href="${exam.source}" class="btn btn-secondary btn-sm">Original PDF (includes answers)</a>` : ''}
+              ${exam.source ? `<a href="${exam.source}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><i class="fas fa-file-alt"></i> Reference Guide &amp; Rationales</a>` : ''}
             </div>
           </div>
         </article>

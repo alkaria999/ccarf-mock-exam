@@ -1,20 +1,20 @@
 // utilities.js - Exam metadata, formatting helpers, UI notifications & validation
 
-export const PDF_PRACTICE_EXAM = {
+export const FEATURED_PRACTICE_EXAM = {
   id: 11,
-  code: 'PDF Set',
-  title: 'Claude Certified Architect – Foundations Practice Question Set',
+  code: 'Exam 11',
+  title: 'Official Sample Scenarios & Rationales',
   category: 'Comprehensive Mock',
-  difficulty: 'Unrated',
+  difficulty: 'Medium',
   questionsCount: 60,
   durationMinutes: 120,
   file: 'data/exam-11.json',
   source: 'assets/documents/practice-question-set.pdf',
-  description: 'Matthew Purcell’s independent practice set: six scenarios, ten questions each, and the original answer rationales. Presented in PDF order.'
+  description: 'Matthew Purcell’s comprehensive six-scenario practice set (10 questions per scenario) with detailed architectural rationales.'
 };
 
 export const EXAM_CATALOG = [
-  PDF_PRACTICE_EXAM,
+  FEATURED_PRACTICE_EXAM,
   {
     id: 1,
     code: 'Exam 01',
