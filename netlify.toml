@@ -3,23 +3,35 @@
   command = ""
 
 [[redirects]]
-  from = "/settings"
-  to = "/tutorials.html"
+  from = "/dashboard"
+  to = "/dashboard.io"
+  status = 301
+
+
+[[redirects]]
+  from = "/tutorials"
+  to = "/tutorials.io"
+  status = 301
+  
+[[redirects]]
+  from = "/exams"
+  to = "/exams.io"
+  status = 301
+
+
+[[redirects]]
+  from = "/exam"
+  to = "/exam.io"
+  status = 301
+  
+[[redirects]]
+  from = "/review"
+  to = "/review.io"
   status = 301
 
 [[redirects]]
-  from = "/settings.html"
-  to = "/tutorials.html"
-  status = 301
-
-[[redirects]]
-  from = "/profile"
-  to = "/tutorials.html"
-  status = 301
-
-[[redirects]]
-  from = "/profile.html"
-  to = "/tutorials.html"
+  from = "/resources"
+  to = "/resources.io"
   status = 301
 
 [[headers]]
