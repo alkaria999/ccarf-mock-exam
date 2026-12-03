@@ -93,7 +93,7 @@ const lessonContainer = document.getElementById('tutorial-lessons');
 
 lessonContainer.innerHTML = lessons.map(lesson => `
   <section class="card tutorial-lesson" id="${lesson.id}" aria-labelledby="${lesson.id}-title">
-    <p class="tutorial-kicker">Domain ${lesson.number} <span aria-hidden="true">/</span> ${lesson.pct} of mock exam</p>
+    <p class="tutorial-kicker"><i class="fas ${lesson.icon}" aria-hidden="true"></i> Domain ${lesson.number} <span aria-hidden="true">/</span> ${lesson.pct} of mock exam</p>
     <h3 id="${lesson.id}-title">${escapeHtml(lesson.name)}</h3>
     <figure class="tutorial-workflow">
       <figcaption class="tutorial-kicker">Workflow at a glance</figcaption>
@@ -103,18 +103,18 @@ lessonContainer.innerHTML = lessons.map(lesson => `
     </figure>
     <div class="tutorial-lesson-body">
       <section>
-        <h4>Key concepts</h4>
+        <h4><i class="fas fa-list-check" aria-hidden="true"></i>Key concepts</h4>
         <dl>${lesson.topics.map(([topic, explanation]) => `
           <div><dt>${escapeHtml(topic)}</dt><dd>${escapeHtml(explanation)}</dd></div>
         `).join('')}</dl>
       </section>
       <div class="tutorial-application">
         <section>
-          <h4>Worked example</h4>
+          <h4><i class="fas fa-lightbulb" aria-hidden="true"></i>Worked example</h4>
           <p>${escapeHtml(lesson.example)}</p>
         </section>
         <section class="tutorial-check">
-          <h4>Quick check</h4>
+          <h4><i class="fas fa-circle-question" aria-hidden="true"></i>Quick check</h4>
           <p>${escapeHtml(lesson.question)}</p>
           <details>
             <summary>Answer and explanation</summary>
@@ -142,13 +142,13 @@ async function loadSourceChapters() {
       <details id="${escapeHtml(chapter.id)}" class="tutorial-chapter">
         <summary><span>${index ? `${String(index).padStart(2, '0')} · ` : ''}${escapeHtml(chapter.title)}</span>
           <small>${chapter.start === chapter.end ? `Page ${chapter.start}` : `Pages ${chapter.start}–${chapter.end}`}</small></summary>
-        ${chapter.pages.map(page => `
+        <div class="tutorial-chapter-body">${chapter.pages.map(page => `
           <section class="tutorial-source-page" aria-label="PDF page ${page.number}">
             <p class="tutorial-kicker">Page ${page.number}</p>
             ${page.blocks.map(([type, text]) => type === 'table'
               ? `<pre tabindex="0" aria-label="Extracted table">${escapeHtml(text)}</pre>`
               : type === 'heading' ? `<h4>${escapeHtml(text)}</h4>` : `<p>${escapeHtml(text)}</p>`).join('')}
-          </section>`).join('')}
+          </section>`).join('')}</div>
       </details>`).join('');
     const chapter = document.getElementById(window.location.hash.slice(1));
     if (chapter?.matches('.tutorial-chapter')) {

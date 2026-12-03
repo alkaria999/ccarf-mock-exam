@@ -55,6 +55,10 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
         </div>
       </div>
       <div class="topbar-actions">
+        <a href="https://buymeacoffee.com/alkaria999" target="_blank" rel="noopener" class="coffee-credit" title="Support the creator" aria-label="Buy the creator a coffee">
+          <i class="fas fa-mug-hot" aria-hidden="true"></i>
+          <span class="coffee-credit-text">by <strong>alkaria999</strong></span>
+        </a>
         <a href="exams.html" class="btn btn-primary btn-sm" aria-label="Practice exams">
           <i class="fas fa-play"></i> <span>Practice Exams</span>
         </a>
