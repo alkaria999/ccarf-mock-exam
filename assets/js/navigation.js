@@ -39,8 +39,7 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
         <a class="topbar-brand" href="index.html" aria-label="Claude CCAR-F Mock Exam Academy home">
           <img src="assets/images/logo.svg" alt="">
           <span class="topbar-brand-text">
-            <span class="topbar-brand-title">CCAR-F Academy</span>
-            <span class="topbar-brand-sub">Architecture Mock Portal</span>
+            <span class="topbar-brand-title">CCAR-F</span>
           </span>
         </a>
         <span class="topbar-page-title visually-hidden">${escapeHtml(pageTitle)}</span>
@@ -51,12 +50,8 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
           <i class="fas fa-mug-hot" aria-hidden="true"></i>
           <span class="coffee-credit-text">Buy me a Coffee</span>
         </a>
-        <a href="exams.html" class="btn btn-primary btn-sm" aria-label="Practice exams">
-          <i class="fas fa-play"></i> <span>Practice Exams</span>
-        </a>
         <button class="btn btn-secondary btn-sm" id="theme-toggle-btn" aria-label="Toggle Dark or Light Mode">
           <i class="fas ${currentTheme === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>
-          <span>${currentTheme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
       </div>
     `;
@@ -68,15 +63,13 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
       <div class="sidebar-brand">
         <img src="assets/images/logo.svg" alt="Claude CCAR-F Academy Logo">
         <div class="brand-text">
-          <span class="brand-title">CCAR-F Academy</span>
-          <span class="brand-sub">Architecture Mock Portal</span>
+          <span class="brand-title">CCAR-F</span>
         </div>
         <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
           <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
       <nav class="sidebar-nav" aria-label="Mobile Navigation">
-        <div class="nav-section-label">Preparation Suite</div>
         ${navLinks('drawer')}
       </nav>
     `;
@@ -143,7 +136,7 @@ export function initLayout(pageTitle = 'Claude CCAR-F Mock Exam Academy') {
     themeBtn.addEventListener('click', () => {
       const next = getTheme() === 'dark' ? 'light' : 'dark';
       setTheme(next);
-      themeBtn.innerHTML = `<i class="fas ${next === 'dark' ? 'fa-sun' : 'fa-moon'}"></i><span>${next === 'dark' ? 'Light' : 'Dark'}</span>`;
+      themeBtn.innerHTML = `<i class="fas ${next === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>`;
       window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
     });
   }
