@@ -138,25 +138,67 @@ async function loadSourceChapters() {
     const response = await fetch('data/study-tutorial.json');
     if (!response.ok) throw new Error('Tutorial unavailable');
     const chapters = await response.json();
-    container.innerHTML = chapters.map((chapter, index) => `
-      <details id="${escapeHtml(chapter.id)}" class="tutorial-chapter">
-        <summary><span>${index ? `${String(index).padStart(2, '0')} · ` : ''}${escapeHtml(chapter.title)}</span>
-          <small>${chapter.start === chapter.end ? `Page ${chapter.start}` : `Pages ${chapter.start}–${chapter.end}`}</small></summary>
-        <div class="tutorial-chapter-body">${chapter.pages.map(page => `
-          <section class="tutorial-source-page" aria-label="PDF page ${page.number}">
-            <p class="tutorial-kicker">Page ${page.number}</p>
-            ${page.blocks.map(([type, text]) => type === 'table'
-              ? `<pre tabindex="0" aria-label="Extracted table">${escapeHtml(text)}</pre>`
-              : type === 'heading' ? `<h4>${escapeHtml(text)}</h4>` : `<p>${escapeHtml(text)}</p>`).join('')}
-          </section>`).join('')}</div>
-      </details>`).join('');
-    const chapter = document.getElementById(window.location.hash.slice(1));
-    if (chapter?.matches('.tutorial-chapter')) {
-      chapter.open = true;
-      chapter.scrollIntoView();
+    container.innerHTML = `
+      <p class="tutorial-kicker">What's inside · ${chapters.length} chapters</p>
+      <div class="tutorial-chapter-grid" role="list">
+        ${chapters.map((chapter, index) => `
+          <button type="button" class="tutorial-chapter-card" role="listitem" data-chapter-index="${index}">
+            <span class="chapter-num">Chapter ${String(index + 1).padStart(2, '0')}</span>
+            <span class="chapter-title">${escapeHtml(chapter.title)}</span>
+            <span class="chapter-pages">${chapter.start === chapter.end ? `Page ${chapter.start}` : `Pages ${chapter.start}–${chapter.end}`}</span>
+          </button>`).join('')}
+      </div>
+    `;
+
+    function renderBlock([type, text]) {
+      const safe = escapeHtml(text);
+      if (type === 'table') return `<pre tabindex="0" aria-label="Extracted table">${safe}</pre>`;
+      if (type === 'heading') return `<h5>${safe}</h5>`;
+      return `<p>${safe}</p>`;
     }
+
+    function openChapter(chapter, index) {
+      const backdrop = document.createElement('div');
+      backdrop.className = 'tutorial-reader-backdrop';
+      backdrop.innerHTML = `
+        <div class="tutorial-reader" role="dialog" aria-modal="true" aria-label="${escapeHtml(chapter.title)}">
+          <header class="tutorial-reader-header">
+            <div>
+              <p class="tutorial-kicker">Chapter ${String(index + 1).padStart(2, '0')}</p>
+              <h4>${escapeHtml(chapter.title)}</h4>
+            </div>
+            <button type="button" class="tutorial-reader-close" aria-label="Close chapter">
+              <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+          </header>
+          <div class="tutorial-reader-body">
+            ${chapter.pages.map(page => page.blocks.map(renderBlock).join('')).join('')}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+      document.body.style.overflow = 'hidden';
+
+      function close() {
+        backdrop.remove();
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKey);
+      }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
+      backdrop.querySelector('.tutorial-reader-close').addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      backdrop.querySelector('.tutorial-reader-close').focus();
+    }
+
+    container.querySelectorAll('.tutorial-chapter-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const index = Number(card.dataset.chapterIndex);
+        openChapter(chapters[index], index);
+      });
+    });
   } catch {
-    container.textContent = 'The chapter text could not load. You can still read the original PDF above.';
+    container.innerHTML = `<p style="color:#cbd5e1;">The chapter text could not load. You can still read the original PDF above.</p>`;
   }
 }
 

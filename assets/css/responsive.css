@@ -8,22 +8,28 @@
   .navigator-sidebar { position: static; }
   .question-grid { grid-template-columns: repeat(10, 1fr); }
 }
-@media (max-width: 860px) {
-  .sidebar { transform: translateX(-100%); visibility: hidden; }
-  .sidebar.open { transform: translateX(0); visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); }
-  .main-wrapper { margin-left: 0; }
+
+/* Tablet & below: hide the horizontal menu, enable the off-canvas side drawer */
+@media (max-width: 1020px) {
+  .topbar-nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
+  .topbar-page-title { display: none; }
+}
+
+@media (max-width: 860px) {
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .hero-banner { padding: 2.25rem 1.5rem; }
   .hero-title { font-size: 1.85rem; }
 }
 @media (max-width: 600px) {
   .content-area { padding: 1.15rem; }
+  .topbar { padding: 0.55rem 0.85rem; }
   .topbar, .topbar-left, .topbar-actions { gap: .5rem; }
   .topbar-actions .btn span { display: none; }
   .topbar-actions .btn { min-width: 44px; min-height: 44px; }
   .coffee-credit-text { display: none; }
   .coffee-credit { padding: 0.42rem 0.7rem; }
+  .topbar-brand-text { display: none; }
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
   .exam-header { flex-wrap: wrap; padding: 0.65rem 1rem; }
   .exam-header-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
